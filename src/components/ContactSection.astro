@@ -53,9 +53,12 @@ import { PROFILE } from '../data/portfolio';
       {PROFILE.cvPdfUrl ? (
         <a
           href={PROFILE.cvPdfUrl}
-          download
+          download="CV-Antonio-Gabriel-Pineda.pdf"
           class="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
         >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
           <span>Descargar CV (PDF)</span>
         </a>
       ) : (

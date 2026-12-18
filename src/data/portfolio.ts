@@ -66,7 +66,7 @@ export const PROFILE: ProfileInfo = {
   githubUrl: 'https://github.com/Gabiota2806',
   linkedinUrl: 'https://www.linkedin.com/in/antonio-gabriel-pineda/',
   location: 'Formosa Capital, Argentina',
-  cvPdfUrl: undefined,
+  cvPdfUrl: '/cv-gabriel-pineda.pdf',
 };
 
 export const HERO_HIGHLIGHTS: HeroHighlight[] = [
