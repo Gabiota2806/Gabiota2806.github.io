@@ -6,7 +6,8 @@
 - [x] **POR-03 — Casos de Estudio (`/proyectos/[slug]`):** Redacción y diagramas SVG de arquitectura para Centinela, Clothes System (VGM), Finanzas Pro y Atajaderos Formosa.
 - [x] **POR-04 — Evidencias Visuales:** 17 capturas `.webp` optimizadas (Centinela, Clothes System y Finanzas Pro con datos ficticios, y Atajaderos), miniaturas en `/`, componente `ProjectGallery.astro` con lightbox en `/proyectos/[slug]` y slot `PROFILE.cvPdfUrl` preparado *(CV PDF de Canva diferido a `POR-06`)*.
 - [x] **POR-05 — Curaduría GitHub Code-First:** Profile README `Gabiota2806/Gabiota2806`, bio/ubicación/web completados, 4 repos fuertes fijados (`centinela`, `atajaderos-formosa`, `sistema-inventario-multicanal`, `tareas-simple`) y 7 repos viejos pasados a privado.
-- [ ] **POR-06 — CI/CD y Despliegue:** Configurar GitHub Actions (`astro check && astro build`) y publicar en Cloudflare Pages o GitHub Pages, enlazando luego en LinkedIn.
+- [x] **POR-06 — CI/CD y Despliegue:** GitHub Actions (`astro check && astro build`) y publicación en GitHub Pages (`https://gabiota2806.github.io`), sincronizado en GitHub Profile.
+- [ ] **POR-06b — Integración final de CV PDF (Canva) y LinkedIn:** Adjuntar `public/cv-gabriel-pineda.pdf` (activar `PROFILE.cvPdfUrl`) cuando se cierre el CV en Canva y enlazar el porfolio en LinkedIn.
 
 ## Roadmap `v1.1` (Post-lanzamiento)
 - [ ] **POR-07 — Notas de Ingeniería estáticas (`Opción B`):** Sumar 2–3 ensayos técnicos breves destilados de `Memoria` (SQL O(1) en CI, VPS Docker/Caddy, SDD Multiagente).
