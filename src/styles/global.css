@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100;
+  }
+}
+
+@layer components {
+  .case-prose h2 {
+    @apply mt-10 mb-3 border-b border-slate-200 pb-2 text-xl font-bold tracking-tight text-slate-900 dark:border-slate-800 dark:text-slate-50;
+  }
+  .case-prose h3 {
+    @apply mt-6 mb-2 text-base font-semibold text-slate-900 dark:text-slate-100;
+  }
+  .case-prose p {
+    @apply my-3 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300;
+  }
+  .case-prose ul {
+    @apply my-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300;
+  }
+  .case-prose strong {
+    @apply font-semibold text-slate-900 dark:text-slate-100;
+  }
+  .case-prose code {
+    @apply rounded bg-slate-200/80 px-1.5 py-0.5 font-mono text-xs text-emerald-800 dark:bg-slate-800 dark:text-emerald-300;
+  }
+  .case-prose blockquote {
+    @apply my-4 rounded-r-lg border-l-2 border-emerald-500 bg-slate-100/80 py-2.5 pr-4 pl-4 text-sm text-slate-700 dark:bg-slate-900/70 dark:text-slate-300;
+  }
+}

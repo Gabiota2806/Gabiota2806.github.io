@@ -1,0 +1,38 @@
+---
+import { STACK_GROUPS } from '../data/portfolio';
+---
+
+<section id="stack" class="mx-auto max-w-5xl scroll-mt-20 border-t border-slate-200/80 px-4 py-12 sm:px-6 dark:border-slate-800/80">
+  <div class="max-w-2xl">
+    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+      Habilidades con respaldo real
+    </p>
+    <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+      Stack técnico ligado a proyectos
+    </h2>
+    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+      Sin listas infladas de herramientas sueltas: cada bloque corresponde a decisiones aplicadas en sistemas desplegados o auditados con pruebas.
+    </p>
+  </div>
+
+  <div class="mt-8 grid gap-5 sm:grid-cols-2">
+    {STACK_GROUPS.map((group) => (
+      <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
+        <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">
+          {group.title}
+        </h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+          {group.items.map((item) => (
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 border-t border-slate-200 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          <strong class="font-medium text-slate-700 dark:text-slate-300">Aplicado en:</strong> {group.projects.join(' · ')}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>

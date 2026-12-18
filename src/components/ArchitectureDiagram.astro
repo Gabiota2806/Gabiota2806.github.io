@@ -1,0 +1,213 @@
+---
+interface Props {
+  diagramId: 'centinela' | 'clothes-system' | 'finanzas-pro' | 'atajaderos-formosa';
+}
+
+const { diagramId } = Astro.props;
+---
+
+<figure class="my-8 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-slate-800 dark:bg-slate-900/70">
+  {diagramId === 'centinela' && (
+    <>
+      <figcaption class="mb-4 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+        Arquitectura Edge-to-Hub · Centinela (CAPS Offline-First + Hub FastAPI ML)
+      </figcaption>
+      <svg viewBox="0 0 840 270" class="h-auto w-full" role="img" aria-label="Diagrama de arquitectura Edge-to-Hub de Centinela">
+        <defs>
+          <marker id="arrow-centinela" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="fill-emerald-500" />
+          </marker>
+        </defs>
+        <rect x="16" y="20" width="270" height="230" rx="14" class="fill-slate-50 stroke-slate-300 dark:fill-slate-950/70 dark:stroke-slate-700" stroke-width="1.5" />
+        <text x="34" y="46" class="fill-emerald-700 dark:fill-emerald-400" font-size="12" font-weight="700">NODO LOCAL CAPS (LAN · OFFLINE-FIRST)</text>
+        <rect x="34" y="62" width="234" height="44" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="151" y="81" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="12" font-weight="600">Laravel 13 + Livewire 4 + Reverb</text>
+        <text x="151" y="97" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">5 roles · 2FA TOTP · /sala-de-espera (0 PII)</text>
+        <rect x="34" y="120" width="234" height="44" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="151" y="139" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="12" font-weight="600">PostgreSQL 18 + PostGIS 3.7</text>
+        <text x="151" y="155" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">PII local (Ley 25.326) · 113 barrios · 17 CAPS</text>
+        <rect x="34" y="178" width="234" height="54" rx="8" class="fill-emerald-500/10 stroke-emerald-500/40" />
+        <text x="151" y="200" text-anchor="middle" class="fill-emerald-800 dark:fill-emerald-300" font-size="12" font-weight="600">AnonymizerService + Outbox</text>
+        <text x="151" y="218" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="10">Lista blanca estricta · reintentos backoff</text>
+
+        <line x1="286" y1="135" x2="352" y2="135" class="stroke-emerald-500" stroke-width="2" marker-end="url(#arrow-centinela)" />
+        <text x="319" y="118" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300" font-size="10" font-weight="600">HTTPS</text>
+        <text x="319" y="154" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">0 PII · X-CAPS-Key</text>
+
+        <rect x="358" y="65" width="146" height="140" rx="14" class="fill-cyan-500/10 stroke-cyan-500/40" stroke-width="1.5" />
+        <text x="431" y="95" text-anchor="middle" class="fill-cyan-800 dark:fill-cyan-300" font-size="12" font-weight="700">BORDE Y SEGURIDAD</text>
+        <text x="431" y="122" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">Cloudflare DNS</text>
+        <text x="431" y="142" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">Caddy 2 (TLS Auto)</text>
+        <text x="431" y="164" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">Redes Docker aisladas</text>
+        <text x="431" y="182" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">Backups AES-256</text>
+
+        <line x1="504" y1="135" x2="554" y2="135" class="stroke-emerald-500" stroke-width="2" marker-end="url(#arrow-centinela)" />
+
+        <rect x="560" y="20" width="264" height="230" rx="14" class="fill-slate-50 stroke-slate-300 dark:fill-slate-950/70 dark:stroke-slate-700" stroke-width="1.5" />
+        <text x="578" y="46" class="fill-cyan-700 dark:fill-cyan-400" font-size="12" font-weight="700">HUB CENTRAL ANALÍTICO (AISLADO)</text>
+        <rect x="578" y="62" width="228" height="44" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="692" y="81" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="12" font-weight="600">FastAPI + Pydantic (extra=forbid)</text>
+        <text x="692" y="97" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">/telemetry · /neighborhoods/risks · /health</text>
+        <rect x="578" y="120" width="228" height="44" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="692" y="139" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="12" font-weight="600">RandomForest (rf-v1.0) + Open-Meteo</text>
+        <text x="692" y="155" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">18 features rezagadas 7–14d · sin data leakage</text>
+        <rect x="578" y="178" width="228" height="54" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="692" y="200" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="12" font-weight="600">BD centinela_hub (hub_user)</text>
+        <text x="692" y="218" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">Sin CONNECT sobre BD clínica del CAPS</text>
+      </svg>
+    </>
+  )}
+
+  {diagramId === 'clothes-system' && (
+    <>
+      <figcaption class="mb-4 text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+        Arquitectura Multi-Tenant y Facturación Resiliente · Clothes System (VGM)
+      </figcaption>
+      <svg viewBox="0 0 840 250" class="h-auto w-full" role="img" aria-label="Diagrama de arquitectura Multi-Tenant de Clothes System">
+        <defs>
+          <marker id="arrow-clothes" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="fill-cyan-500" />
+          </marker>
+        </defs>
+        <rect x="16" y="34" width="188" height="182" rx="12" class="fill-slate-50 stroke-slate-300 dark:fill-slate-950/70 dark:stroke-slate-700" stroke-width="1.5" />
+        <text x="110" y="62" text-anchor="middle" class="fill-cyan-700 dark:fill-cyan-400" font-size="11" font-weight="700">INQUILINOS Y ROLES</text>
+        <rect x="30" y="78" width="160" height="44" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="110" y="97" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">Consola Superadmin</text>
+        <text x="110" y="112" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Planes · Feature Flags · Bypass</text>
+        <rect x="30" y="138" width="160" height="58" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="110" y="160" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">Tiendas / Multi-Sucursal</text>
+        <text x="110" y="177" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">POS · Stock · Ctas. Ctes. · Térmica</text>
+
+        <line x1="204" y1="125" x2="254" y2="125" class="stroke-cyan-500" stroke-width="2" marker-end="url(#arrow-clothes)" />
+
+        <rect x="260" y="24" width="286" height="202" rx="12" class="fill-emerald-500/10 stroke-emerald-500/40" stroke-width="1.5" />
+        <text x="403" y="50" text-anchor="middle" class="fill-emerald-800 dark:fill-emerald-300" font-size="11" font-weight="700">CORE LARAVEL 13 + LIVEWIRE 4</text>
+        <rect x="278" y="66" width="250" height="42" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="403" y="84" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">EnsureTenantIsActive + BelongsToTenant</text>
+        <text x="403" y="99" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Global Scope automático por tenant_id</text>
+        <rect x="278" y="120" width="250" height="42" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="403" y="138" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">Transacciones Atómicas (DB::transaction)</text>
+        <text x="403" y="153" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Dinero + branch_stocks + PaymentMethod::code</text>
+        <rect x="278" y="174" width="250" height="38" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="403" y="197" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">Quality Gate: 1.474 tests Pest + Pint</text>
+
+        <line x1="546" y1="88" x2="594" y2="88" class="stroke-cyan-500" stroke-width="2" marker-end="url(#arrow-clothes)" />
+        <line x1="546" y1="168" x2="594" y2="168" class="stroke-cyan-500" stroke-width="2" marker-end="url(#arrow-clothes)" />
+
+        <rect x="600" y="34" width="224" height="90" rx="12" class="fill-slate-50 stroke-slate-300 dark:fill-slate-950/70 dark:stroke-slate-700" stroke-width="1.5" />
+        <text x="712" y="64" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="12" font-weight="700">MariaDB Compartida</text>
+        <text x="712" y="84" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">43+ tablas aisladas por tenant_id</text>
+        <text x="712" y="102" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">Singleton SaasConfiguration</text>
+
+        <rect x="600" y="138" width="224" height="86" rx="12" class="fill-cyan-500/10 stroke-cyan-500/40" stroke-width="1.5" />
+        <text x="712" y="164" text-anchor="middle" class="fill-cyan-800 dark:fill-cyan-300" font-size="11" font-weight="700">CASCADA CAMBIARIA SAAS</text>
+        <text x="712" y="185" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="10" font-weight="600">DolarApi → Bluelytics → CriptoYa</text>
+        <text x="712" y="204" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Fallback histórico + cobros idempotentes</text>
+      </svg>
+    </>
+  )}
+
+  {diagramId === 'finanzas-pro' && (
+    <>
+      <figcaption class="mb-4 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+        Arquitectura Web + Android Offline-First y Proxy Gemini · Finanzas Pro
+      </figcaption>
+      <svg viewBox="0 0 840 250" class="h-auto w-full" role="img" aria-label="Diagrama de arquitectura Offline-First y Android de Finanzas Pro">
+        <defs>
+          <marker id="arrow-finanzas" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="fill-emerald-500" />
+          </marker>
+        </defs>
+        <rect x="16" y="24" width="236" height="202" rx="12" class="fill-slate-50 stroke-slate-300 dark:fill-slate-950/70 dark:stroke-slate-700" stroke-width="1.5" />
+        <text x="134" y="50" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-400" font-size="11" font-weight="700">CLIENTES WEB + ANDROID</text>
+        <rect x="30" y="66" width="208" height="66" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="134" y="88" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">Inertia + React 19 + TypeScript</text>
+        <text x="134" y="105" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">localStorage por user_id + useAutoSync</text>
+        <text x="134" y="120" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">accountingEngine.ts + P2P Splitter</text>
+        <rect x="30" y="146" width="208" height="64" rx="8" class="fill-cyan-500/10 stroke-cyan-500/40" />
+        <text x="134" y="168" text-anchor="middle" class="fill-cyan-800 dark:fill-cyan-300" font-size="11" font-weight="600">Capacitor 8 Mobile Shell</text>
+        <text x="134" y="185" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="9">Biometría nativa + healthcheck /up</text>
+        <text x="134" y="200" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="9">Sin recompilar APK ante cambios web</text>
+
+        <line x1="252" y1="125" x2="306" y2="125" class="stroke-emerald-500" stroke-width="2" marker-end="url(#arrow-finanzas)" />
+        <text x="279" y="112" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">HTTPS LWW</text>
+
+        <rect x="312" y="24" width="268" height="202" rx="12" class="fill-emerald-500/10 stroke-emerald-500/40" stroke-width="1.5" />
+        <text x="446" y="50" text-anchor="middle" class="fill-emerald-800 dark:fill-emerald-300" font-size="11" font-weight="700">BACKEND LARAVEL 13 (SANCTUM)</text>
+        <rect x="328" y="66" width="236" height="46" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="446" y="86" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">FinanzasSyncService (lockForUpdate)</text>
+        <text x="446" y="102" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Snapshot + tablas normalizadas atómicas</text>
+        <rect x="328" y="122" width="236" height="46" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="446" y="142" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">GeminiAiService (Proxy Seguro)</text>
+        <text x="446" y="158" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Fallback de modelo + motor determinístico</text>
+        <rect x="328" y="178" width="236" height="36" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="446" y="200" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="10" font-weight="600">Scheduler: TNA diaria 00:05 · Purga TTL 24h</text>
+
+        <line x1="580" y1="88" x2="626" y2="88" class="stroke-emerald-500" stroke-width="2" marker-end="url(#arrow-finanzas)" />
+        <line x1="580" y1="158" x2="626" y2="158" class="stroke-emerald-500" stroke-width="2" marker-end="url(#arrow-finanzas)" />
+
+        <rect x="632" y="34" width="192" height="86" rx="12" class="fill-slate-50 stroke-slate-300 dark:fill-slate-950/70 dark:stroke-slate-700" stroke-width="1.5" />
+        <text x="728" y="68" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="12" font-weight="700">MariaDB 11</text>
+        <text x="728" y="88" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">12 tablas · aislamiento user_id</text>
+        <text x="728" y="105" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">122 PHPUnit + 18 E2E Playwright</text>
+
+        <rect x="632" y="138" width="192" height="80" rx="12" class="fill-cyan-500/10 stroke-cyan-500/40" stroke-width="1.5" />
+        <text x="728" y="168" text-anchor="middle" class="fill-cyan-800 dark:fill-cyan-300" font-size="11" font-weight="700">GOOGLE GEMINI API</text>
+        <text x="728" y="188" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="9">Key solo en servidor · parser seguro</text>
+        <text x="728" y="204" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="9">Sesiones efímeras con TTL 24h</text>
+      </svg>
+    </>
+  )}
+
+  {diagramId === 'atajaderos-formosa' && (
+    <>
+      <figcaption class="mb-4 text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+        Arquitectura Territorial Trazable y Copiloto HITL · Atajaderos Formosa
+      </figcaption>
+      <svg viewBox="0 0 840 250" class="h-auto w-full" role="img" aria-label="Diagrama de arquitectura de Atajaderos Formosa">
+        <defs>
+          <marker id="arrow-atajaderos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="fill-cyan-500" />
+          </marker>
+        </defs>
+        <rect x="16" y="24" width="236" height="202" rx="12" class="fill-slate-50 stroke-slate-300 dark:fill-slate-950/70 dark:stroke-slate-700" stroke-width="1.5" />
+        <text x="134" y="50" text-anchor="middle" class="fill-cyan-700 dark:fill-cyan-400" font-size="11" font-weight="700">FRONTEND (REACT 18 + BUN)</text>
+        <rect x="30" y="66" width="208" height="64" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="134" y="88" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">Visor Cartográfico Leaflet</text>
+        <text x="134" y="105" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">IGN Argenmap + Esri + 5 riachos</text>
+        <text x="134" y="120" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Etiquetas OBSERVADO / REF / SIMULADO</text>
+        <rect x="30" y="144" width="208" height="66" rx="8" class="fill-emerald-500/10 stroke-emerald-500/40" />
+        <text x="134" y="166" text-anchor="middle" class="fill-emerald-800 dark:fill-emerald-300" font-size="11" font-weight="600">Avisos Offline (/reportar)</text>
+        <text x="134" y="183" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="9">Cola localStorage con reenvío automático</text>
+        <text x="134" y="198" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="9">Importación GeoJSON / Kobo / QField</text>
+
+        <line x1="252" y1="125" x2="306" y2="125" class="stroke-cyan-500" stroke-width="2" marker-end="url(#arrow-atajaderos)" />
+        <text x="279" y="112" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Proxy /api</text>
+
+        <rect x="312" y="24" width="268" height="202" rx="12" class="fill-cyan-500/10 stroke-cyan-500/40" stroke-width="1.5" />
+        <text x="446" y="50" text-anchor="middle" class="fill-cyan-800 dark:fill-cyan-300" font-size="11" font-weight="700">BACKEND PYTHON (FASTAPI + UV)</text>
+        <rect x="328" y="66" width="236" height="46" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="446" y="86" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">API REST + PyJWT + Argon2</text>
+        <text x="446" y="102" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Roles inspector / referente_mesa · 37 pytest</text>
+        <rect x="328" y="122" width="236" height="46" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="446" y="142" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="11" font-weight="600">Custodia Fotográfica SHA-256</text>
+        <text x="446" y="158" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Historial 1:N append-only (ATJ-FSA-NNNN)</text>
+        <rect x="328" y="178" width="236" height="36" rx="8" class="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700" />
+        <text x="446" y="200" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="10" font-weight="600">Copiloto IA HITL · Nunca muta sin humano</text>
+
+        <line x1="580" y1="88" x2="626" y2="88" class="stroke-cyan-500" stroke-width="2" marker-end="url(#arrow-atajaderos)" />
+        <line x1="580" y1="168" x2="626" y2="168" class="stroke-cyan-500" stroke-width="2" marker-end="url(#arrow-atajaderos)" />
+
+        <rect x="632" y="34" width="192" height="88" rx="12" class="fill-slate-50 stroke-slate-300 dark:fill-slate-950/70 dark:stroke-slate-700" stroke-width="1.5" />
+        <text x="728" y="66" text-anchor="middle" class="fill-slate-900 dark:fill-slate-100" font-size="12" font-weight="700">PostgreSQL 18 + PostGIS</text>
+        <text x="728" y="86" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="10">SQLAlchemy 2 + Alembic</text>
+        <text x="728" y="104" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="9">Docker Compose 100 % local</text>
+
+        <rect x="632" y="138" width="192" height="80" rx="12" class="fill-emerald-500/10 stroke-emerald-500/40" stroke-width="1.5" />
+        <text x="728" y="168" text-anchor="middle" class="fill-emerald-800 dark:fill-emerald-300" font-size="11" font-weight="700">GEMINI + FALLBACK</text>
+        <text x="728" y="188" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="9">Resume fichas y borradores</text>
+        <text x="728" y="204" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="9">Modo deterministico_offline</text>
+      </svg>
+    </>
+  )}
+</figure>

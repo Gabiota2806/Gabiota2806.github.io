@@ -1,0 +1,95 @@
+---
+export interface GalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+interface Props {
+  items: GalleryItem[];
+  projectTitle: string;
+}
+
+const { items, projectTitle } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="my-8" aria-label={`Capturas de ${projectTitle}`}>
+    <div class="mb-4 flex items-center justify-between gap-2">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+        Evidencias visuales ({items.length} capturas · clic para ampliar)
+      </h2>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      {items.map((item, idx) => (
+        <figure class="group overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+          <button
+            type="button"
+            data-gallery-open={idx}
+            data-gallery-src={item.src}
+            data-gallery-alt={item.alt}
+            data-gallery-caption={item.caption}
+            class="block w-full cursor-zoom-in overflow-hidden bg-slate-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:bg-slate-950"
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              loading="lazy"
+              decoding="async"
+              class="aspect-[16/10] w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+            />
+          </button>
+          <figcaption class="border-t border-slate-200 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-300">
+            {item.caption}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <dialog
+      id="gallery-lightbox"
+      aria-label="Vista ampliada de captura"
+      class="m-auto max-h-[92vh] w-[94vw] max-w-5xl rounded-2xl border border-slate-300 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+    >
+      <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+        <p id="lightbox-caption" class="pr-4 text-xs font-medium text-slate-700 sm:text-sm dark:text-slate-200"></p>
+        <button
+          id="lightbox-close"
+          type="button"
+          aria-label="Cerrar vista ampliada"
+          class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-300"
+        >
+          Cerrar (Esc)
+        </button>
+      </div>
+      <div class="flex max-h-[80vh] items-center justify-center overflow-auto bg-slate-100 p-3 dark:bg-slate-950">
+        <img id="lightbox-img" src="" alt="" class="max-h-[76vh] w-auto rounded-lg object-contain" />
+      </div>
+    </dialog>
+
+    <script is:inline>
+      (() => {
+        const dialog = document.getElementById('gallery-lightbox');
+        const img = document.getElementById('lightbox-img');
+        const caption = document.getElementById('lightbox-caption');
+        const closeBtn = document.getElementById('lightbox-close');
+        if (!(dialog instanceof HTMLDialogElement) || !(img instanceof HTMLImageElement) || !caption) return;
+
+        document.querySelectorAll('[data-gallery-open]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            img.src = btn.getAttribute('data-gallery-src') || '';
+            img.alt = btn.getAttribute('data-gallery-alt') || '';
+            caption.textContent = btn.getAttribute('data-gallery-caption') || '';
+            dialog.showModal();
+          });
+        });
+
+        closeBtn?.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      })();
+    </script>
+  </section>
+)}

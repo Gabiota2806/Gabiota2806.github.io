@@ -1,0 +1,238 @@
+---
+import { FEATURED_PROJECTS, type ProjectSummary } from '../data/portfolio';
+
+const anchorProject = FEATURED_PROJECTS.find((p) => p.anchor);
+const secondaryProjects = FEATURED_PROJECTS.filter((p) => !p.anchor);
+
+const badgeClasses = (visibility: ProjectSummary['visibility']) => {
+  if (visibility === 'publico') {
+    return 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
+  }
+  if (visibility === 'privado_comercial') {
+    return 'border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300';
+  }
+  return 'border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300';
+};
+---
+
+<section id="proyectos" class="mx-auto max-w-5xl scroll-mt-20 border-t border-slate-200/80 px-4 py-12 sm:px-6 dark:border-slate-800/80">
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+        Cuarteto 360°
+      </p>
+      <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+        Proyectos seleccionados
+      </h2>
+    </div>
+    <p class="max-w-md text-sm text-slate-600 dark:text-slate-400">
+      Cuatro sistemas defendibles en detalle: 2 repositorios públicos auditables y 2 productos privados presentados por arquitectura y métricas.
+    </p>
+  </div>
+
+  {anchorProject && (
+    <article class="mt-8 rounded-2xl border border-emerald-500/30 bg-white p-6 shadow-sm dark:border-emerald-500/25 dark:bg-slate-900/70 sm:p-8">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="rounded-full bg-emerald-600 px-2.5 py-0.5 font-semibold text-white dark:bg-emerald-500 dark:text-slate-950">
+          Caso ancla
+        </span>
+        <span class={`rounded-full border px-2.5 py-0.5 font-medium ${badgeClasses(anchorProject.visibility)}`}>
+          {anchorProject.visibilityLabel}
+        </span>
+        <span class="text-slate-500 dark:text-slate-400">{anchorProject.period}</span>
+      </div>
+
+      <div class="mt-4 grid gap-6 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <h3 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+            {anchorProject.title}
+          </h3>
+          <p class="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+            {anchorProject.subtitle}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            {anchorProject.summary}
+          </p>
+          <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+            <strong class="font-semibold text-slate-700 dark:text-slate-200">Rol delimitado:</strong> {anchorProject.role}
+          </p>
+
+          <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tecnologías de Centinela">
+            {anchorProject.stack.map((tech) => (
+              <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-200">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+          <div>
+            {anchorProject.coverImage && (
+              <a
+                href={`/proyectos/${anchorProject.slug}`}
+                class="mb-4 block overflow-hidden rounded-xl"
+                aria-label={`Ver caso de estudio de ${anchorProject.title}`}
+              >
+                <img
+                  src={anchorProject.coverImage}
+                  alt={anchorProject.coverAlt ?? `Captura de ${anchorProject.title}`}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full rounded-xl border border-slate-200 object-cover object-top transition hover:opacity-95 dark:border-slate-800"
+                />
+              </a>
+            )}
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Señales verificables
+            </h4>
+            <ul class="mt-3 space-y-2 text-xs text-slate-700 dark:text-slate-300">
+              {anchorProject.metrics.map((metric) => (
+                <li class="flex items-start gap-2">
+                  <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                  </svg>
+                  <span>{metric}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-5 flex flex-col gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+            {anchorProject.repoUrl && (
+              <a
+                href={anchorProject.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-600 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+              >
+                Ver código en GitHub
+              </a>
+            )}
+            <div class="grid grid-cols-2 gap-2">
+              {anchorProject.liveUrl && (
+                <a
+                  href={anchorProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center rounded-lg border border-slate-300 px-2.5 py-1.5 text-center text-xs font-medium text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-300"
+                >
+                  {anchorProject.liveLabel ?? 'Demo en vivo'}
+                </a>
+              )}
+              {anchorProject.healthUrl && (
+                <a
+                  href={anchorProject.healthUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center rounded-lg border border-slate-300 px-2.5 py-1.5 text-center text-xs font-medium text-slate-700 transition hover:border-cyan-500 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-200 dark:hover:border-cyan-400 dark:hover:text-cyan-300"
+                >
+                  Hub /health
+                </a>
+              )}
+            </div>
+            {anchorProject.caseStudyReady ? (
+              <a
+                href={`/proyectos/${anchorProject.slug}`}
+                class="text-center text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+              >
+                Leer caso de estudio completo →
+              </a>
+            ) : (
+              <p class="text-center text-[11px] text-slate-500 dark:text-slate-400">
+                Caso de estudio con diagramas SVG en construcción (POR-03)
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
+  )}
+
+  <div class="mt-6 grid gap-5 md:grid-cols-3">
+    {secondaryProjects.map((project) => (
+      <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700">
+        <div>
+          {project.coverImage && (
+            <a
+              href={`/proyectos/${project.slug}`}
+              class="mb-4 block overflow-hidden rounded-xl"
+              aria-label={`Ver caso de estudio de ${project.title}`}
+            >
+              <img
+                src={project.coverImage}
+                alt={project.coverAlt ?? `Captura de ${project.title}`}
+                loading="lazy"
+                decoding="async"
+                class="aspect-[16/10] w-full rounded-xl border border-slate-200 object-cover object-top transition hover:opacity-95 dark:border-slate-800"
+              />
+            </a>
+          )}
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span class={`rounded-full border px-2 py-0.5 font-medium ${badgeClasses(project.visibility)}`}>
+              {project.visibilityLabel}
+            </span>
+            <span class="text-slate-500 dark:text-slate-400">{project.period}</span>
+          </div>
+
+          <h3 class="mt-3 text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">
+            {project.title}
+          </h3>
+          <p class="mt-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+            {project.subtitle}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            {project.summary}
+          </p>
+
+          <ul class="mt-4 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+            {project.metrics.map((metric) => (
+              <li class="flex items-start gap-1.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                <span>{metric}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">
+            <strong class="font-medium text-slate-700 dark:text-slate-200">Rol:</strong> {project.role}
+          </p>
+          <ul class="mt-3 flex flex-wrap gap-1.5" aria-label={`Tecnologías de ${project.title}`}>
+            {project.stack.map((tech) => (
+              <li class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-300">
+                {tech}
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3 text-xs font-medium">
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-emerald-700 hover:underline dark:text-emerald-400"
+              >
+                Código en GitHub →
+              </a>
+            )}
+            {project.caseStudyReady ? (
+              <a
+                href={`/proyectos/${project.slug}`}
+                class="text-cyan-700 hover:underline dark:text-cyan-400"
+              >
+                Caso de estudio →
+              </a>
+            ) : (
+              <span class="text-[11px] font-normal text-slate-500 dark:text-slate-400">
+                {project.repoUrl ? 'Caso de estudio en POR-03' : 'Caso arquitectónico + capturas en POR-03'}
+              </span>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
