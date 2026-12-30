@@ -1,38 +1,127 @@
 ---
 import { STACK_GROUPS } from '../data/portfolio';
+
+const projectFilters = [
+  'all',
+  ...Array.from(new Set(STACK_GROUPS.flatMap((group) => group.projects))),
+];
+
+const iconForTitle = (title: string): 'server' | 'layout' | 'database' | 'shield' => {
+  if (title.includes('Backend')) return 'server';
+  if (title.includes('Frontend')) return 'layout';
+  if (title.includes('Datos')) return 'database';
+  return 'shield';
+};
 ---
 
-<section id="stack" class="mx-auto max-w-5xl scroll-mt-20 border-t border-slate-200/80 px-4 py-12 sm:px-6 dark:border-slate-800/80">
-  <div class="max-w-2xl">
-    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-      Habilidades con respaldo real
-    </p>
-    <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
-      Stack técnico ligado a proyectos
-    </h2>
-    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
-      Sin listas infladas de herramientas sueltas: cada bloque corresponde a decisiones aplicadas en sistemas desplegados o auditados con pruebas.
-    </p>
+<section
+  id="stack"
+  class="mx-auto max-w-6xl scroll-mt-24 border-t border-slate-200/80 px-4 py-16 sm:px-6 dark:border-slate-800/70"
+>
+  <div
+    data-reveal
+    class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
+  >
+    <div class="max-w-2xl">
+      <p class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-400">
+        02 // Arsenal verificable
+      </p>
+      <h2 class="mt-1.5 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
+        Stack técnico ligado a proyectos
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        Sin listas infladas de herramientas sueltas: cada bloque corresponde a decisiones aplicadas en sistemas desplegados o auditados con pruebas.
+      </p>
+    </div>
+
+    <div
+      role="group"
+      aria-label="Resaltar stack por proyecto"
+      class="flex flex-wrap gap-2"
+    >
+      {projectFilters.map((proj) => (
+        <button
+          type="button"
+          data-stack-filter={proj}
+          data-active={proj === 'all' ? 'true' : 'false'}
+          aria-pressed={proj === 'all' ? 'true' : 'false'}
+          class="filter-pill"
+        >
+          {proj === 'all' ? 'Todos' : proj}
+        </button>
+      ))}
+    </div>
   </div>
 
-  <div class="mt-8 grid gap-5 sm:grid-cols-2">
-    {STACK_GROUPS.map((group) => (
-      <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
-        <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">
-          {group.title}
-        </h3>
-        <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-          {group.items.map((item) => (
-            <li class="flex items-center gap-2">
-              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" aria-hidden="true"></span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-4 border-t border-slate-200 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          <strong class="font-medium text-slate-700 dark:text-slate-300">Aplicado en:</strong> {group.projects.join(' · ')}
-        </p>
-      </div>
-    ))}
+  <div data-reveal-group class="mt-8 grid gap-5 sm:grid-cols-2">
+    {STACK_GROUPS.map((group) => {
+      const iconKind = iconForTitle(group.title);
+      return (
+        <div
+          data-reveal-item
+          data-stack-card
+          data-stack-projects={group.projects.join('|')}
+          data-highlighted="false"
+          class="spotlight-card glass-surface rounded-2xl p-6"
+        >
+          <div class="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/25 dark:text-emerald-300"
+            >
+              {iconKind === 'server' && (
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="6" rx="2" />
+                  <rect x="3" y="14" width="18" height="6" rx="2" />
+                  <path d="M7 7h.01M7 17h.01" stroke-linecap="round" />
+                </svg>
+              )}
+              {iconKind === 'layout' && (
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18M9 21V9" />
+                </svg>
+              )}
+              {iconKind === 'database' && (
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <ellipse cx="12" cy="5" rx="8" ry="3" />
+                  <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                  <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+                </svg>
+              )}
+              {iconKind === 'shield' && (
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" />
+                </svg>
+              )}
+            </span>
+            <h3 class="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              {group.title}
+            </h3>
+          </div>
+
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+            {group.items.map((item) => (
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500 dark:bg-cyan-400" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-5 flex flex-wrap items-center gap-1.5 border-t border-slate-200/80 pt-3.5 dark:border-slate-800/80">
+            <span class="mr-1 font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Aplicado en:
+            </span>
+            {group.projects.map((proj) => (
+              <span class="rounded-full border border-slate-200 bg-slate-100/90 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-300">
+                {proj}
+              </span>
+            ))}
+          </div>
+        </div>
+      );
+    })}
   </div>
 </section>

@@ -47,7 +47,6 @@ export interface ProfileInfo {
   degree: string;
   availability: string;
   tagline: string;
-  email: string;
   githubUrl: string;
   linkedinUrl: string;
   location: string;
@@ -62,7 +61,6 @@ export const PROFILE: ProfileInfo = {
   availability: 'Disponible · Remoto AR/LATAM y Formosa',
   tagline:
     'Construyo sistemas web y móviles en producción con Laravel 13, Livewire, React/TypeScript, PostgreSQL/PostGIS e IA aplicada con evaluación y fallbacks determinísticos.',
-  email: 'gabrielp2806@gmail.com',
   githubUrl: 'https://github.com/Gabiota2806',
   linkedinUrl: 'https://www.linkedin.com/in/antonio-gabriel-pineda/',
   location: 'Formosa Capital, Argentina',

@@ -2,6 +2,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -13,31 +19,239 @@
   }
 
   body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100;
+    font-family: var(--font-sans);
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500/25 selection:text-emerald-950 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-emerald-400/25 dark:selection:text-emerald-100;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
   }
 }
 
 @layer components {
+  /* Fondo de grilla técnica sin mask-image costoso */
+  .bg-tech-grid {
+    background-size: 36px 36px;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  }
+
+  .dark .bg-tech-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
+  }
+
+  /* Halos ambientales con radial-gradient puro (0 filter: blur GPU) */
+  .ambient-glow-primary {
+    background: radial-gradient(
+      ellipse 55% 65% at 50% 18%,
+      rgba(16, 185, 129, 0.14),
+      rgba(6, 182, 212, 0.05) 45%,
+      transparent 75%
+    );
+  }
+
+  .dark .ambient-glow-primary {
+    background: radial-gradient(
+      ellipse 55% 65% at 50% 18%,
+      rgba(16, 185, 129, 0.16),
+      rgba(6, 182, 212, 0.06) 45%,
+      transparent 75%
+    );
+  }
+
+  .ambient-glow-secondary {
+    background: radial-gradient(
+      circle at 82% 38%,
+      rgba(6, 182, 212, 0.1),
+      rgba(16, 185, 129, 0.03) 45%,
+      transparent 70%
+    );
+  }
+
+  .dark .ambient-glow-secondary {
+    background: radial-gradient(
+      circle at 82% 38%,
+      rgba(6, 182, 212, 0.12),
+      rgba(16, 185, 129, 0.03) 45%,
+      transparent 70%
+    );
+  }
+
+  /* Superficie editorial translúcida sin backdrop-blur en tarjetas */
+  .glass-surface {
+    @apply border border-slate-200/90 bg-white/95 shadow-sm dark:border-slate-800/90 dark:bg-slate-900/90 dark:shadow-[0_12px_36px_-16px_rgba(0,0,0,0.65)];
+  }
+
+  /* Tarjeta Bento con spotlight interactivo al puntero (sin transition transform) */
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+    --spot-x: 50%;
+    --spot-y: 50%;
+    --spot-opacity: 0;
+    transition:
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--spot-opacity);
+    transition: opacity 260ms ease;
+    background: radial-gradient(
+      420px circle at var(--spot-x) var(--spot-y),
+      rgba(5, 150, 105, 0.1),
+      rgba(8, 145, 178, 0.05) 45%,
+      transparent 72%
+    );
+  }
+
+  .dark .spotlight-card::before {
+    background: radial-gradient(
+      440px circle at var(--spot-x) var(--spot-y),
+      rgba(16, 185, 129, 0.15),
+      rgba(6, 182, 212, 0.07) 46%,
+      transparent 72%
+    );
+  }
+
+  .spotlight-card > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .spotlight-card:hover {
+    @apply border-emerald-500/40 dark:border-emerald-400/35;
+  }
+
+  /* Navbar inteligente con estado scrolled */
+  #site-header[data-scrolled="true"] {
+    @apply border-slate-200/90 bg-white/85 shadow-sm dark:border-slate-800/90 dark:bg-slate-950/85 dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.7)];
+  }
+
+  /* Indicador de enlace activo en Navbar */
+  [data-nav-section] {
+    @apply relative rounded-full px-3 py-1 text-xs font-medium text-slate-600 transition-colors duration-200 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-300;
+  }
+
+  [data-nav-section][data-active="true"] {
+    @apply bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300;
+  }
+
+  /* Tabs de filtro interactivos */
+  .filter-pill {
+    @apply cursor-pointer rounded-full border border-slate-200/90 bg-white/80 px-3.5 py-1.5 font-mono text-[11px] font-medium text-slate-600 transition-all duration-200 hover:border-emerald-500/45 hover:text-emerald-700 dark:border-slate-800 dark:bg-slate-900/75 dark:text-slate-400 dark:hover:border-emerald-400/45 dark:hover:text-emerald-300;
+  }
+
+  .filter-pill[data-active="true"] {
+    @apply border-emerald-500/55 bg-emerald-500/14 text-emerald-800 shadow-[0_0_20px_-8px_rgba(16,185,129,0.5)] dark:border-emerald-400/55 dark:bg-emerald-500/18 dark:text-emerald-200;
+  }
+
+  /* Estado resaltado en filtros de Stack */
+  [data-stack-card][data-highlighted="true"] {
+    @apply border-emerald-500/55 shadow-[0_0_28px_-12px_rgba(16,185,129,0.45)] dark:border-emerald-400/50;
+  }
+
+  /* Miniatura activa en Lightbox */
+  [data-gallery-thumb][data-active="true"] {
+    @apply border-emerald-500 ring-2 ring-emerald-500/40 dark:border-emerald-400 dark:ring-emerald-400/40;
+  }
+
+  /* Indicador pulsante de disponibilidad */
+  .live-pulse-ring {
+    animation: livePulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  }
+
+  /* Flujo animado en conectores SVG de arquitectura */
+  .svg-flow-line {
+    stroke-dasharray: 6 6;
+    animation: svgFlowDash 1.4s linear infinite;
+  }
+
+  /* Prosa editorial de casos de estudio */
   .case-prose h2 {
-    @apply mt-10 mb-3 border-b border-slate-200 pb-2 text-xl font-bold tracking-tight text-slate-900 dark:border-slate-800 dark:text-slate-50;
+    font-family: var(--font-display);
+    @apply mt-12 mb-4 flex items-center gap-3 border-b border-slate-200 pb-2.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:border-slate-800 dark:text-slate-50;
   }
+
+  .case-prose h2::before {
+    content: "";
+    @apply inline-block h-5 w-1 shrink-0 rounded-full bg-gradient-to-b from-emerald-400 to-cyan-400;
+  }
+
   .case-prose h3 {
-    @apply mt-6 mb-2 text-base font-semibold text-slate-900 dark:text-slate-100;
+    font-family: var(--font-display);
+    @apply mt-7 mb-2 text-base font-semibold text-slate-900 sm:text-lg dark:text-slate-100;
   }
+
   .case-prose p {
-    @apply my-3 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300;
+    @apply my-3.5 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300;
   }
+
   .case-prose ul {
-    @apply my-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300;
+    @apply my-3.5 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300;
   }
+
   .case-prose strong {
     @apply font-semibold text-slate-900 dark:text-slate-100;
   }
+
   .case-prose code {
-    @apply rounded bg-slate-200/80 px-1.5 py-0.5 font-mono text-xs text-emerald-800 dark:bg-slate-800 dark:text-emerald-300;
+    font-family: var(--font-mono);
+    @apply rounded-md border border-slate-200/80 bg-slate-100 px-1.5 py-0.5 text-[0.82em] text-emerald-800 dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-emerald-300;
   }
+
   .case-prose blockquote {
-    @apply my-4 rounded-r-lg border-l-2 border-emerald-500 bg-slate-100/80 py-2.5 pr-4 pl-4 text-sm text-slate-700 dark:bg-slate-900/70 dark:text-slate-300;
+    @apply my-5 rounded-xl border border-emerald-500/25 border-l-4 border-l-emerald-500 bg-emerald-500/5 py-3 pr-4 pl-4 text-sm leading-relaxed text-slate-700 dark:bg-emerald-500/10 dark:text-slate-200;
+  }
+}
+
+@keyframes livePulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+@keyframes svgFlowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* Transición de Lightbox dialog */
+dialog#gallery-lightbox::backdrop {
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .live-pulse-ring,
+  .svg-flow-line {
+    animation: none !important;
+  }
+  .spotlight-card::before {
+    display: none;
   }
 }

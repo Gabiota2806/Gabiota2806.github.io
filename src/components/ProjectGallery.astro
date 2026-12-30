@@ -8,39 +8,57 @@ export interface GalleryItem {
 interface Props {
   items: GalleryItem[];
   projectTitle: string;
+  projectSlug?: string;
 }
 
-const { items, projectTitle } = Astro.props;
+const { items, projectTitle, projectSlug } = Astro.props;
 ---
 
 {items.length > 0 && (
-  <section class="my-8" aria-label={`Capturas de ${projectTitle}`}>
-    <div class="mb-4 flex items-center justify-between gap-2">
-      <h2 class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-        Evidencias visuales ({items.length} capturas · clic para ampliar)
+  <section class="my-10" aria-label={`Capturas de ${projectTitle}`}>
+    <div data-reveal class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-700 dark:text-emerald-400">
+        Evidencias visuales ({items.length} capturas)
       </h2>
+      <p class="font-mono text-[10.5px] text-slate-500 dark:text-slate-400">
+        Clic para ampliar · Navegación ← / → / Esc
+      </p>
     </div>
 
-    <div class="grid gap-4 sm:grid-cols-2">
+    <div data-reveal-group class="grid gap-4 sm:grid-cols-2">
       {items.map((item, idx) => (
-        <figure class="group overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+        <figure
+          data-reveal-item
+          class="spotlight-card glass-surface group overflow-hidden rounded-2xl"
+        >
           <button
             type="button"
             data-gallery-open={idx}
             data-gallery-src={item.src}
             data-gallery-alt={item.alt}
             data-gallery-caption={item.caption}
-            class="block w-full cursor-zoom-in overflow-hidden bg-slate-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:bg-slate-950"
+            class="relative block w-full cursor-zoom-in overflow-hidden bg-slate-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:bg-slate-950"
           >
             <img
               src={item.src}
               alt={item.alt}
               loading="lazy"
               decoding="async"
-              class="aspect-[16/10] w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+              transition:name={idx === 0 && projectSlug ? `project-cover-${projectSlug}` : undefined}
+              class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
             />
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100"
+            >
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" d="m20 20-3.5-3.5M11 8v6M8 11h6" />
+              </svg>
+              <span>Ampliar</span>
+            </span>
           </button>
-          <figcaption class="border-t border-slate-200 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-300">
+          <figcaption class="border-t border-slate-200/80 px-4 py-3 text-xs leading-relaxed text-slate-600 dark:border-slate-800/80 dark:text-slate-300">
             {item.caption}
           </figcaption>
         </figure>
@@ -50,46 +68,86 @@ const { items, projectTitle } = Astro.props;
     <dialog
       id="gallery-lightbox"
       aria-label="Vista ampliada de captura"
-      class="m-auto max-h-[92vh] w-[94vw] max-w-5xl rounded-2xl border border-slate-300 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      class="m-auto max-h-[92vh] w-[94vw] max-w-5xl overflow-hidden rounded-2xl border border-slate-300/90 bg-white/95 p-0 text-slate-900 shadow-2xl dark:border-slate-700/90 dark:bg-slate-900/95 dark:text-slate-100"
     >
-      <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-        <p id="lightbox-caption" class="pr-4 text-xs font-medium text-slate-700 sm:text-sm dark:text-slate-200"></p>
+      <div class="flex items-center justify-between gap-4 border-b border-slate-200 px-4 py-3 sm:px-5 dark:border-slate-800">
+        <div class="flex min-w-0 items-center gap-3">
+          <span
+            id="lightbox-counter"
+            class="shrink-0 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-700 dark:text-emerald-300"
+          >
+            1 / {items.length}
+          </span>
+          <p id="lightbox-caption" class="truncate text-xs font-medium text-slate-700 sm:text-sm dark:text-slate-200"></p>
+        </div>
+
         <button
           id="lightbox-close"
           type="button"
           aria-label="Cerrar vista ampliada"
-          class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-300"
+          class="shrink-0 cursor-pointer rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-[11px] font-medium text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-300"
         >
           Cerrar (Esc)
         </button>
       </div>
-      <div class="flex max-h-[80vh] items-center justify-center overflow-auto bg-slate-100 p-3 dark:bg-slate-950">
-        <img id="lightbox-img" src="" alt="" class="max-h-[76vh] w-auto rounded-lg object-contain" />
+
+      <div class="relative flex max-h-[70vh] items-center justify-center overflow-hidden bg-slate-100 p-3 sm:p-5 dark:bg-slate-950">
+        {items.length > 1 && (
+          <button
+            id="lightbox-prev"
+            type="button"
+            aria-label="Captura anterior"
+            class="absolute left-3 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-300/90 bg-white/90 text-slate-700 shadow-md backdrop-blur-sm transition hover:border-emerald-500 hover:text-emerald-600 sm:left-4 dark:border-slate-700 dark:bg-slate-900/85 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-300"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+        )}
+
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[64vh] w-auto rounded-lg object-contain shadow-lg"
+        />
+
+        {items.length > 1 && (
+          <button
+            id="lightbox-next"
+            type="button"
+            aria-label="Siguiente captura"
+            class="absolute right-3 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-300/90 bg-white/90 text-slate-700 shadow-md backdrop-blur-sm transition hover:border-emerald-500 hover:text-emerald-600 sm:right-4 dark:border-slate-700 dark:bg-slate-900/85 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-300"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        )}
       </div>
+
+      {items.length > 1 && (
+        <div class="flex items-center justify-center gap-2 overflow-x-auto border-t border-slate-200 bg-slate-50/90 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/90">
+          {items.map((item, idx) => (
+            <button
+              type="button"
+              data-gallery-thumb={idx}
+              data-active={idx === 0 ? 'true' : 'false'}
+              aria-label={`Ver captura ${idx + 1}: ${item.alt}`}
+              aria-current={idx === 0 ? 'true' : 'false'}
+              class="shrink-0 cursor-pointer overflow-hidden rounded-lg border border-slate-300 opacity-75 transition hover:opacity-100 data-[active=true]:opacity-100 dark:border-slate-700"
+            >
+              <img
+                src={item.src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="h-11 w-16 object-cover object-top"
+              />
+            </button>
+          ))}
+        </div>
+      )}
     </dialog>
-
-    <script is:inline>
-      (() => {
-        const dialog = document.getElementById('gallery-lightbox');
-        const img = document.getElementById('lightbox-img');
-        const caption = document.getElementById('lightbox-caption');
-        const closeBtn = document.getElementById('lightbox-close');
-        if (!(dialog instanceof HTMLDialogElement) || !(img instanceof HTMLImageElement) || !caption) return;
-
-        document.querySelectorAll('[data-gallery-open]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            img.src = btn.getAttribute('data-gallery-src') || '';
-            img.alt = btn.getAttribute('data-gallery-alt') || '';
-            caption.textContent = btn.getAttribute('data-gallery-caption') || '';
-            dialog.showModal();
-          });
-        });
-
-        closeBtn?.addEventListener('click', () => dialog.close());
-        dialog.addEventListener('click', (event) => {
-          if (event.target === dialog) dialog.close();
-        });
-      })();
-    </script>
   </section>
 )}
